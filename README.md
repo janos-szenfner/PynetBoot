@@ -228,8 +228,8 @@ drops writes is reported during the install rather than at boot.
 - macOS: the application menu's *About* opens this same dialog, rather than the standard Cocoa panel
 
 ### Distribution Management
-- Built-in list of **23 distributions** across Linux (14), BSD (7), and Windows (2), covering **47 versions** — see the full table under *Next Steps → Distribution Statistics*
-- Version management with download URLs, file sizes, and dynamic checksums (every one of the 45 downloadable versions is verified against a checksum its publisher publishes)
+- Built-in list of **23 distributions** across Linux (14), BSD (7), and Windows (2), covering **59 versions** — see the full table under *Next Steps → Distribution Statistics*
+- Version management with download URLs, file sizes, and dynamic checksums (every one of the 57 downloadable versions is verified against a checksum its publisher publishes)
 - Search and filtering by category
 - Easy extensibility to add more distributions
 - JSON-based external distribution loading
@@ -604,18 +604,18 @@ See [LICENSE](LICENSE) for the full license text.
 This is a work in progress. Here are the tasks needed to complete the rewrite:
 
 ### 🎯 Distribution Statistics
-- **Total Distributions**: 23 across 47 versions
+- **Total Distributions**: 23 across 59 versions
 - **Categories**: Linux (14), BSD (7), Windows (2)
-- **Verified downloads**: all 45 downloadable versions carry a published
+- **Verified downloads**: all 57 downloadable versions carry a published
   checksum; the two Windows entries have no direct URL to verify
 
 #### Available Distributions by Category
 
 | Type | Distribution | Versions |
 |------|--------------|----------|
-| Linux | Ubuntu | 26.04 LTS, 24.04 LTS, 26.10 (non-LTS), 22.04 LTS, 20.04 LTS |
-| Linux | Debian | 13 (Trixie) |
-| Linux | Fedora | 45, 44 |
+| Linux | Ubuntu | 26.04 LTS, 26.04 LTS (ARM64), 24.04 LTS, 24.04 LTS (ARM64), 26.10 (non-LTS), 26.10 (non-LTS, ARM64), 22.04 LTS, 20.04 LTS |
+| Linux | Debian | 13 (Trixie), 13 (Trixie, ARM64) |
+| Linux | Fedora | 45, 45 (aarch64), 44 |
 | Linux | Linux Mint | 22.3 Cinnamon (Zena), 22.3 MATE (Zena), 22.2 Cinnamon (Zara) |
 | Linux | Manjaro Linux | 26.1.3 Xfce, 26.1.3 KDE Plasma, 26.1.3 GNOME |
 | Linux | Arch Linux | Latest |
@@ -624,16 +624,16 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Linux | Kali Linux | Latest (2026.3), Latest (2026.3, Apple Silicon ARM64) |
 | Linux | Slackware Linux | Latest (15.0) |
 | Linux | OpenMandriva | ROME Plasma (Rolling, X11), ROME Plasma (Rolling, Wayland), ROME GNOME (Rolling), 6.0 Rock Plasma (Stable, X11), 6.0 Rock Plasma (Stable, Wayland) |
-| Linux | Rocky Linux | 10.2 (Stable), 9.8 (Stable) |
-| Linux | CentOS Stream | 10 (Rolling), 9 (Rolling) |
+| Linux | Rocky Linux | 10.3 (Stable), 10.3 (aarch64), 9.9 (Stable), 9.9 (aarch64) |
+| Linux | CentOS Stream | 10 (Rolling), 10 (aarch64), 9 (Rolling), 9 (aarch64) |
 | Linux | Tiny Core Linux | 17.1 TinyCore, 17.1 Core Plus |
-| BSD | FreeBSD | Latest (15.1) |
-| BSD | NetBSD | Latest (11.1) |
-| BSD | OpenBSD | Latest (8.0) |
-| BSD | MidnightBSD | Latest (4.0.8) |
+| BSD | FreeBSD | Latest (15.1), Latest (15.1, aarch64) |
+| BSD | NetBSD | Latest (11.1), Latest (11.1, aarch64) |
+| BSD | OpenBSD | Latest (8.0), Latest (8.0, arm64) |
+| BSD | MidnightBSD | Latest (4.0.9) |
 | BSD | GhostBSD | Latest (26.3.R15.1p6) |
 | BSD | DragonFly BSD | Latest (6.4.2) |
-| BSD | TrueNAS | Latest (SCALE Goldeye 25.10.7) |
+| BSD | TrueNAS | Latest (SCALE Goldeye 25.10.8) |
 | Windows | Windows 11 | 26H2 (download from Microsoft) |
 | Windows | Windows 10 | 22H2 (download from Microsoft) |
 
@@ -741,9 +741,9 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Unit Tests | ⚠️ Unit-level only — 413 tests, all mocking `subprocess`; no real bootable-USB test |
 | Documentation | ⚠️ Partial |
 | Resources | ✅ Bundled and used — bootloader binaries in `resources/bootloader/` are now referenced via `pynetboot.resources` resolver; icons and logos are also properly bundled |
-| Full Distribution List | ✅ Complete — 23 distros over 47 versions, including ARM64 builds of openSUSE and Kali Linux; checksums dynamically fetched |
+| Full Distribution List | ✅ Complete — 23 distros over 59 versions, including ARM64/aarch64 builds of Ubuntu, Debian, Fedora, Rocky, CentOS Stream, FreeBSD, NetBSD, OpenBSD, openSUSE and Kali Linux; checksums dynamically fetched |
 | Translations | ✅ Implemented — `core/i18n.py` parses bundled Qt `.ts` catalogs (de/es/fr/it/hu) into gettext-style `_()`; wired in `main.load_translations()` |
-| Checksum Verification | ✅ Dynamic — every one of the 45 downloadable versions is checked against a checksum file its publisher publishes (SHA256, or SHA512/MD5 where that is all that is offered). The two Windows entries have no direct URL to verify |
+| Checksum Verification | ✅ Dynamic — every one of the 57 downloadable versions is checked against a checksum file its publisher publishes (SHA256, or SHA512/MD5 where that is all that is offered). The two Windows entries have no direct URL to verify |
 | Packaging | ✅ Complete — CI builds Windows EXE, macOS ZIP + DMG, AppImage, DEB, RPM and Flatpak on every `v*` tag and publishes them as raw release assets. DEB/RPM/Flatpak ship `.desktop` + AppStream metadata and icons, so the app appears in the GNOME/KDE menus with its icon and GPL license. *macOS build is not yet codesigned/notarized.* |
 | Update Check | ✅ About asks GitHub for the newest release and reports whether this is the current one; notification only, nothing is installed |
 | Elevation / "no-terminal" launch | ✅ Implemented — `core/elevation.py` provides a single elevation model with a `sudo` interceptor. The GUI runs as a normal user and each privileged command elevates on demand: pkexec → `sudo` (graphical askpass) on Linux, osascript on macOS, UAC on Windows. No extra toolkit is required; the DEB/RPM depend on `sudo`. Double-click launch works on all three platforms |

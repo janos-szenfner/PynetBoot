@@ -196,14 +196,28 @@ class DistributionManager:
                      'url': 'https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso',
                      'sha256_url': 'https://releases.ubuntu.com/26.04/SHA256SUMS',
                      'size': 6482409472},
+                    # ARM64 desktop images live on cdimage.ubuntu.com, not
+                    # releases.ubuntu.com; their SHA256SUMS covers arm64.
+                    {'name': '26.04 LTS (ARM64)',
+                     'url': 'https://cdimage.ubuntu.com/releases/26.04/release/ubuntu-26.04.1-desktop-arm64.iso',
+                     'sha256_url': 'https://cdimage.ubuntu.com/releases/26.04/release/SHA256SUMS',
+                     'size': 4154798080},
                     {'name': '24.04 LTS',
                      'url': 'https://releases.ubuntu.com/24.04.5.1/ubuntu-24.04.5.1-desktop-amd64.iso',
                      'sha256_url': 'https://releases.ubuntu.com/24.04.5.1/SHA256SUMS',
                      'size': 6250332160},
+                    {'name': '24.04 LTS (ARM64)',
+                     'url': 'https://cdimage.ubuntu.com/releases/24.04/release/ubuntu-24.04.5-desktop-arm64.iso',
+                     'sha256_url': 'https://cdimage.ubuntu.com/releases/24.04/release/SHA256SUMS',
+                     'size': 3967463424},
                     {'name': '26.10 (non-LTS)',
                      'url': 'https://releases.ubuntu.com/26.10/ubuntu-26.10-desktop-amd64.iso',
                      'sha256_url': 'https://releases.ubuntu.com/26.10/SHA256SUMS',
                      'size': 6615449600},
+                    {'name': '26.10 (non-LTS, ARM64)',
+                     'url': 'https://cdimage.ubuntu.com/releases/26.10/release/ubuntu-26.10-desktop-arm64.iso',
+                     'sha256_url': 'https://cdimage.ubuntu.com/releases/26.10/release/SHA256SUMS',
+                     'size': 4601491456},
                     {'name': '22.04 LTS',
                      'url': 'https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.iso',
                      'sha256_url': 'https://releases.ubuntu.com/22.04/SHA256SUMS',
@@ -224,9 +238,14 @@ class DistributionManager:
                 'versions': [
                     {
                      'name': '13 (Trixie)',
-                     'url': 'https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.7.0-amd64-DVD-1.iso',
+                     'url': 'https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/debian-13.8.0-amd64-DVD-1.iso',
                      'sha256_url': 'https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/SHA256SUMS',
-                     'size': 3992977408},
+                     'size': 3964551168},
+                    {
+                     'name': '13 (Trixie, ARM64)',
+                     'url': 'https://cdimage.debian.org/debian-cd/current/arm64/iso-dvd/debian-13.8.0-arm64-DVD-1.iso',
+                     'sha256_url': 'https://cdimage.debian.org/debian-cd/current/arm64/iso-dvd/SHA256SUMS',
+                     'size': 3993284608},
                 ],
                 'icon': 'debian',
             },
@@ -239,9 +258,15 @@ class DistributionManager:
                 'versions': [
                     {
                      'name': '45',
-                     'url': 'https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/iso/Fedora-Everything-netinst-x86_64-45-1.6.iso',
-                     'sha256_url': 'https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/iso/Fedora-Everything-45-1.6-x86_64-CHECKSUM',
-                     'size': 1300000000},
+                     'url': 'https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/iso/Fedora-Everything-netinst-x86_64-45-1.4.iso',
+                     'sha256_url': 'https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/iso/Fedora-Everything-45-1.4-x86_64-CHECKSUM',
+                     'size': 1261156352},
+                    {
+                     # aarch64 respin numbering trails x86_64 (1.4 vs 1.6).
+                     'name': '45 (aarch64)',
+                     'url': 'https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/aarch64/iso/Fedora-Everything-netinst-aarch64-45-1.4.iso',
+                     'sha256_url': 'https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/aarch64/iso/Fedora-Everything-45-1.4-aarch64-CHECKSUM',
+                     'size': 1426759680},
                     {
                      'name': '44',
                      'url': 'https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Everything/x86_64/iso/Fedora-Everything-netinst-x86_64-44-1.7.iso',
@@ -426,7 +451,8 @@ class DistributionManager:
                     {
     'name': 'Latest (15.0)',
     'url': 'https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/slackware64-15.0-install-dvd.iso',
-                     'sha256_url': 'https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/slackware64-15.0-install-dvd.iso.sha256',
+                     # Slackware publishes no SHA256 for the ISO — only MD5.
+                     'md5_url': 'https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/slackware64-15.0-install-dvd.iso.md5',
      'size': 4800000000},
                 ],
                 'icon': 'slackware',
@@ -480,15 +506,25 @@ class DistributionManager:
                 'homepage': 'https://rockylinux.org',
                 'versions': [
                     {
-    'name': '10.2 (Stable)',
-    'url': 'https://download.rockylinux.org/pub/rocky/10.2/isos/x86_64/Rocky-10.2-x86_64-minimal.iso',
-                     'sha256_url': 'https://download.rockylinux.org/pub/rocky/10.2/isos/x86_64/Rocky-10.2-x86_64-minimal.iso.CHECKSUM',
-     'size': 2072444928},
+    'name': '10.3 (Stable)',
+    'url': 'https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-minimal.iso',
+                     'sha256_url': 'https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-minimal.iso.CHECKSUM',
+     'size': 1592983552},
                     {
-    'name': '9.8 (Stable)',
-    'url': 'https://download.rockylinux.org/pub/rocky/9.8/isos/x86_64/Rocky-9.8-x86_64-minimal.iso',
-                     'sha256_url': 'https://download.rockylinux.org/pub/rocky/9.8/isos/x86_64/Rocky-9.8-x86_64-minimal.iso.CHECKSUM',
-     'size': 2755067904},
+    'name': '10.3 (Stable, aarch64)',
+    'url': 'https://download.rockylinux.org/pub/rocky/10.3/isos/aarch64/Rocky-10.3-aarch64-minimal.iso',
+                     'sha256_url': 'https://download.rockylinux.org/pub/rocky/10.3/isos/aarch64/Rocky-10.3-aarch64-minimal.iso.CHECKSUM',
+     'size': 1646985216},
+                    {
+    'name': '9.9 (Stable)',
+    'url': 'https://download.rockylinux.org/pub/rocky/9.9/isos/x86_64/Rocky-9.9-x86_64-minimal.iso',
+                     'sha256_url': 'https://download.rockylinux.org/pub/rocky/9.9/isos/x86_64/Rocky-9.9-x86_64-minimal.iso.CHECKSUM',
+     'size': 2950234112},
+                    {
+    'name': '9.9 (Stable, aarch64)',
+    'url': 'https://download.rockylinux.org/pub/rocky/9.9/isos/aarch64/Rocky-9.9-aarch64-minimal.iso',
+                     'sha256_url': 'https://download.rockylinux.org/pub/rocky/9.9/isos/aarch64/Rocky-9.9-aarch64-minimal.iso.CHECKSUM',
+     'size': 2723479552},
                 ],
                 'icon': 'rocky',
             },
@@ -511,6 +547,11 @@ class DistributionManager:
                      'sha256_url': 'https://centos-stream.mirrorservice.org/10-stream/BaseOS/x86_64/iso/CentOS-Stream-10-latest-x86_64-dvd1.iso.SHA256SUM',
      'size': 10572398592},
                     {
+    'name': '10 (Rolling, aarch64)',
+    'url': 'https://centos-stream.mirrorservice.org/10-stream/BaseOS/aarch64/iso/CentOS-Stream-10-latest-aarch64-dvd1.iso',
+                     'sha256_url': 'https://centos-stream.mirrorservice.org/10-stream/BaseOS/aarch64/iso/CentOS-Stream-10-latest-aarch64-dvd1.iso.SHA256SUM',
+     'size': 10331684864},
+                    {
     'name': '9 (Rolling)',
     'url': 'https://centos-stream.mirrorservice.org/9-stream/BaseOS/x86_64/iso/CentOS-Stream-9-latest-x86_64-dvd1.iso',
                      # This mirror publishes a per-image checksum
@@ -518,6 +559,11 @@ class DistributionManager:
                      # upstream SHA256SUM does not.
                      'sha256_url': 'https://centos-stream.mirrorservice.org/9-stream/BaseOS/x86_64/iso/CentOS-Stream-9-latest-x86_64-dvd1.iso.SHA256SUM',
      'size': 15567552512},
+                    {
+    'name': '9 (Rolling, aarch64)',
+    'url': 'https://centos-stream.mirrorservice.org/9-stream/BaseOS/aarch64/iso/CentOS-Stream-9-latest-aarch64-dvd1.iso',
+                     'sha256_url': 'https://centos-stream.mirrorservice.org/9-stream/BaseOS/aarch64/iso/CentOS-Stream-9-latest-aarch64-dvd1.iso.SHA256SUM',
+     'size': 13821345792},
                 ],
                 'icon': 'centos',
             },
@@ -560,6 +606,12 @@ class DistributionManager:
     'url': 'https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-disc1.iso',
                      'sha256_url': 'https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64',
      'size': 1900000000},
+                    {
+    # 15.2 exists only as RC snapshots, so 15.1 stays the latest release.
+    'name': 'Latest (15.1, aarch64)',
+    'url': 'https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-arm64-aarch64-disc1.iso',
+                     'sha256_url': 'https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-arm64-aarch64',
+     'size': 1196779520},
                 ],
                 'icon': 'freebsd',
             },
@@ -575,6 +627,13 @@ class DistributionManager:
                      # NetBSD publishes no SHA256 for its images.
                      'sha512_url': 'https://cdn.netbsd.org/pub/NetBSD/images/11.1/SHA512',
      'size': 692914176},
+                    # The evbarm aarch64 image boots ARM64 machines (and the
+                    # Raspberry Pi 3/4/5 with UEFI firmware); the same SHA512
+                    # file covers every image in the directory.
+                    {'name': 'Latest (11.1, aarch64)',
+    'url': 'https://cdn.netbsd.org/pub/NetBSD/images/11.1/NetBSD-11.1-evbarm-aarch64.iso',
+                     'sha512_url': 'https://cdn.netbsd.org/pub/NetBSD/images/11.1/SHA512',
+     'size': 295620608},
                 ],
                 'icon': 'netbsd',
             },
@@ -592,6 +651,10 @@ class DistributionManager:
                      # by name out of the whole list.
                      'sha256_url': 'https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256',
                      'size': 832565248},
+                    {'name': 'Latest (8.0, arm64)',
+                     'url': 'https://cdn.openbsd.org/pub/OpenBSD/8.0/arm64/install80.iso',
+                     'sha256_url': 'https://cdn.openbsd.org/pub/OpenBSD/8.0/arm64/SHA256',
+                     'size': 656941056},
                 ],
                 'icon': 'openbsd',
             },
@@ -604,12 +667,12 @@ class DistributionManager:
                 'versions': [
                     {
     # mirror.midnightbsd.org no longer resolves; 3.2.3 is also long superseded.
-    'name': 'Latest (4.0.8)',
-    'url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.0.8/MidnightBSD-4.0.8--amd64-disc1.iso',
+    'name': 'Latest (4.0.9)',
+    'url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.0.9/MidnightBSD-4.0.9--amd64-disc1.iso',
                      # 4.0.x publishes SHA256 (the older releases had only
                      # SHA512), in the BSD `SHA256 (file) = hex` layout.
-                     'sha256_url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.0.8/CHECKSUM.SHA256',
-     'size': 1068308480},
+                     'sha256_url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.0.9/CHECKSUM.SHA256',
+     'size': 1081038848},
                 ],
                 'icon': 'midnightbsd',
             },
@@ -652,10 +715,10 @@ class DistributionManager:
                 'homepage': 'https://www.truenas.com',
                 'versions': [
                     {
-    'name': 'Latest (SCALE Goldeye 25.10.7)',
-    'url': 'https://download.truenas.com/TrueNAS-SCALE-Goldeye/25.10.7/TrueNAS-SCALE-25.10.7.iso',
-                     'sha256_url': 'https://download.truenas.com/TrueNAS-SCALE-Goldeye/25.10.7/TrueNAS-SCALE-25.10.7.iso.sha256',
-     'size': 2339317760},
+    'name': 'Latest (SCALE Goldeye 25.10.8)',
+    'url': 'https://download.truenas.com/TrueNAS-SCALE-Goldeye/25.10.8/TrueNAS-SCALE-25.10.8.iso',
+                     'sha256_url': 'https://download.truenas.com/TrueNAS-SCALE-Goldeye/25.10.8/TrueNAS-SCALE-25.10.8.iso.sha256',
+     'size': 2340974592},
                 ],
                 'icon': 'truenas',
             },

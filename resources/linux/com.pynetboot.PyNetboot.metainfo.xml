@@ -41,6 +41,17 @@
        and rpm ship release notes too, not just the Flatpak. The build stamps
        the tag version in if it is not already listed here. -->
   <releases>
+    <release version="1.12.0" date="2026-11-29">
+      <description>
+        <p>Adds ARM64 downloads across the catalog, and refreshes versions again.</p>
+        <ul>
+          <li>ARM64 images for Ubuntu, Debian, Fedora, Rocky Linux, CentOS Stream, FreeBSD, NetBSD and OpenBSD, alongside the existing openSUSE and Kali Linux ARM builds</li>
+          <li>Debian 13.8, Rocky Linux 10.3 and 9.9, MidnightBSD 4.0.9 and TrueNAS SCALE 25.10.8 replace the superseded releases</li>
+          <li>Slackware checksum verification repaired — the SHA256 file never existed; MD5 is what Slackware publishes</li>
+          <li>All 57 downloadable images remain checked against their publisher's checksum</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.11.0" date="2026-11-11">
       <description>
         <p>Refreshes the download catalog to current releases, and repairs links that had gone stale.</p>

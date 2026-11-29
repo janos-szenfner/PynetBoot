@@ -403,11 +403,16 @@ class DistributionManager:
                 'category': 'Linux',
                 'homepage': 'https://www.kali.org',
                 'versions': [
-                    {
-    'name': 'Latest (2026.3)',
-    'url': 'https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-installer-amd64.iso',
+                    {'name': 'Latest (2026.3)',
+                     'url': 'https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-installer-amd64.iso',
                      'sha256_url': 'https://cdimage.kali.org/kali-2026.3/SHA256SUMS',
-     'size': 5047031808},
+                     'size': 5047031808},
+                    # The ARM64 installer is what Kali recommends for Apple
+                    # Silicon Macs (virtualized); boots ARM PCs too.
+                    {'name': 'Latest (2026.3, Apple Silicon ARM64)',
+                     'url': 'https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-installer-arm64.iso',
+                     'sha256_url': 'https://cdimage.kali.org/kali-2026.3/SHA256SUMS',
+                     'size': 4051513344},
                 ],
                 'icon': 'kali',
             },

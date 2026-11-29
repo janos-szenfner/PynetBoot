@@ -228,8 +228,8 @@ drops writes is reported during the install rather than at boot.
 - macOS: the application menu's *About* opens this same dialog, rather than the standard Cocoa panel
 
 ### Distribution Management
-- Built-in list of **23 distributions** across Linux (14), BSD (7), and Windows (2), covering **46 versions** — see the full table under *Next Steps → Distribution Statistics*
-- Version management with download URLs, file sizes, and dynamic checksums (every one of the 44 downloadable versions is verified against a checksum its publisher publishes)
+- Built-in list of **23 distributions** across Linux (14), BSD (7), and Windows (2), covering **47 versions** — see the full table under *Next Steps → Distribution Statistics*
+- Version management with download URLs, file sizes, and dynamic checksums (every one of the 45 downloadable versions is verified against a checksum its publisher publishes)
 - Search and filtering by category
 - Easy extensibility to add more distributions
 - JSON-based external distribution loading
@@ -604,9 +604,9 @@ See [LICENSE](LICENSE) for the full license text.
 This is a work in progress. Here are the tasks needed to complete the rewrite:
 
 ### 🎯 Distribution Statistics
-- **Total Distributions**: 23 across 46 versions
+- **Total Distributions**: 23 across 47 versions
 - **Categories**: Linux (14), BSD (7), Windows (2)
-- **Verified downloads**: all 44 downloadable versions carry a published
+- **Verified downloads**: all 45 downloadable versions carry a published
   checksum; the two Windows entries have no direct URL to verify
 
 #### Available Distributions by Category
@@ -621,7 +621,7 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Linux | Arch Linux | Latest |
 | Linux | openSUSE | Leap 16.1 (Stable), Leap 16.0 (Stable), Tumbleweed (Rolling), Tumbleweed ARM (Rolling), Leap 16.1 ARM (Stable), Leap 16.0 ARM (Stable) |
 | Linux | Zorin OS | Core 18.1, Lite 18.1, Core 18 (r3) |
-| Linux | Kali Linux | Latest (2026.3) |
+| Linux | Kali Linux | Latest (2026.3), Latest (2026.3, Apple Silicon ARM64) |
 | Linux | Slackware Linux | Latest (15.0) |
 | Linux | OpenMandriva | ROME Plasma (Rolling, X11), ROME Plasma (Rolling, Wayland), ROME GNOME (Rolling), 6.0 Rock Plasma (Stable, X11), 6.0 Rock Plasma (Stable, Wayland) |
 | Linux | Rocky Linux | 10.2 (Stable), 9.8 (Stable) |
@@ -741,9 +741,9 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Unit Tests | ⚠️ Unit-level only — 413 tests, all mocking `subprocess`; no real bootable-USB test |
 | Documentation | ⚠️ Partial |
 | Resources | ✅ Bundled and used — bootloader binaries in `resources/bootloader/` are now referenced via `pynetboot.resources` resolver; icons and logos are also properly bundled |
-| Full Distribution List | ✅ Complete — 23 distros over 46 versions, including ARM64 builds of openSUSE; checksums dynamically fetched |
+| Full Distribution List | ✅ Complete — 23 distros over 47 versions, including ARM64 builds of openSUSE and Kali Linux; checksums dynamically fetched |
 | Translations | ✅ Implemented — `core/i18n.py` parses bundled Qt `.ts` catalogs (de/es/fr/it/hu) into gettext-style `_()`; wired in `main.load_translations()` |
-| Checksum Verification | ✅ Dynamic — every one of the 44 downloadable versions is checked against a checksum file its publisher publishes (SHA256, or SHA512/MD5 where that is all that is offered). The two Windows entries have no direct URL to verify |
+| Checksum Verification | ✅ Dynamic — every one of the 45 downloadable versions is checked against a checksum file its publisher publishes (SHA256, or SHA512/MD5 where that is all that is offered). The two Windows entries have no direct URL to verify |
 | Packaging | ✅ Complete — CI builds Windows EXE, macOS ZIP + DMG, AppImage, DEB, RPM and Flatpak on every `v*` tag and publishes them as raw release assets. DEB/RPM/Flatpak ship `.desktop` + AppStream metadata and icons, so the app appears in the GNOME/KDE menus with its icon and GPL license. *macOS build is not yet codesigned/notarized.* |
 | Update Check | ✅ About asks GitHub for the newest release and reports whether this is the current one; notification only, nothing is installed |
 | Elevation / "no-terminal" launch | ✅ Implemented — `core/elevation.py` provides a single elevation model with a `sudo` interceptor. The GUI runs as a normal user and each privileged command elevates on demand: pkexec → `sudo` (graphical askpass) on Linux, osascript on macOS, UAC on Windows. No extra toolkit is required; the DEB/RPM depend on `sudo`. Double-click launch works on all three platforms |

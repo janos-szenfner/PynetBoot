@@ -73,7 +73,7 @@ setup(
             "pytest>=9.2.0",
             "black>=26.10.1",
             "mypy>=2.4.1",
-            "pylint>=4.1.3",
+            "pylint>=4.1.4",
             "setuptools>=84.2.1",
         ],
     },

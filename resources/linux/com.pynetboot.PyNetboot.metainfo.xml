@@ -41,6 +41,16 @@
        and rpm ship release notes too, not just the Flatpak. The build stamps
        the tag version in if it is not already listed here. -->
   <releases>
+    <release version="1.13.0" date="2026-12-07">
+      <description>
+        <p>Adds two lightweight distributions to the catalog.</p>
+        <ul>
+          <li>SliTaz Rolling, in both the standard and the 64-bit core64 flavors</li>
+          <li>Slax 2026.13, the current modular portable Linux release</li>
+          <li>All 60 downloadable images remain checked against their publisher's checksum</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.12.0" date="2026-11-29">
       <description>
         <p>Adds ARM64 downloads across the catalog, and refreshes versions again.</p>

@@ -590,6 +590,46 @@ class DistributionManager:
                 ],
                 'icon': 'tinycore',
             },
+            {
+                'name': 'slitaz',
+                'display_name': 'SliTaz',
+                'description': 'SliTaz - lightweight, desktop-oriented micro distribution',
+                'category': 'Linux',
+                'homepage': 'https://www.slitaz.org/en/',
+                # Rolling release: the ISOs are rebuilt in place, and the
+                # checksum file is named after the flavor, not the ISO
+                # (slitaz-rolling.md5 holds the hash of slitaz-rolling.iso).
+                # The arm/ tree is a stale device-specific 4.0-era port, so
+                # no ARM64 version exists to offer.
+                'versions': [
+                    {'name': 'Rolling',
+                     'url': 'https://mirror.slitaz.org/iso/rolling/slitaz-rolling.iso',
+                     'md5_url': 'https://mirror.slitaz.org/iso/rolling/slitaz-rolling.md5',
+                     'size': 61849600},
+                    {'name': 'Rolling core64 (x86_64)',
+                     'url': 'https://mirror.slitaz.org/iso/rolling/slitaz-rolling-core64.iso',
+                     'md5_url': 'https://mirror.slitaz.org/iso/rolling/slitaz-rolling-core64.md5',
+                     'size': 61173760},
+                ],
+                'icon': 'slitaz',
+            },
+            {
+                'name': 'slax',
+                'display_name': 'Slax',
+                'description': 'Slax - modular, portable Linux running from USB',
+                'category': 'Linux',
+                'homepage': 'https://www.slax.org',
+                # 64-bit only since the 2026 line; the older Debian-12.x and
+                # Slackware-15.x streams still exist on the mirror but are no
+                # longer the current release. No ARM build is published.
+                'versions': [
+                    {'name': 'Latest (2026.13)',
+                     'url': 'https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026/slax-2026.13-64bit-1.iso',
+                     'sha256_url': 'https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026/slax-2026.13-64bit-1.iso.sha256sum.txt',
+                     'size': 508323840},
+                ],
+                'icon': 'slax',
+            },
         ]
 
         # BSD distributions

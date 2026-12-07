@@ -228,8 +228,8 @@ drops writes is reported during the install rather than at boot.
 - macOS: the application menu's *About* opens this same dialog, rather than the standard Cocoa panel
 
 ### Distribution Management
-- Built-in list of **23 distributions** across Linux (14), BSD (7), and Windows (2), covering **59 versions** — see the full table under *Next Steps → Distribution Statistics*
-- Version management with download URLs, file sizes, and dynamic checksums (every one of the 57 downloadable versions is verified against a checksum its publisher publishes)
+- Built-in list of **25 distributions** across Linux (16), BSD (7), and Windows (2), covering **62 versions** — see the full table under *Next Steps → Distribution Statistics*
+- Version management with download URLs, file sizes, and dynamic checksums (every one of the 60 downloadable versions is verified against a checksum its publisher publishes)
 - Search and filtering by category
 - Easy extensibility to add more distributions
 - JSON-based external distribution loading
@@ -604,9 +604,9 @@ See [LICENSE](LICENSE) for the full license text.
 This is a work in progress. Here are the tasks needed to complete the rewrite:
 
 ### 🎯 Distribution Statistics
-- **Total Distributions**: 23 across 59 versions
-- **Categories**: Linux (14), BSD (7), Windows (2)
-- **Verified downloads**: all 57 downloadable versions carry a published
+- **Total Distributions**: 25 across 62 versions
+- **Categories**: Linux (16), BSD (7), Windows (2)
+- **Verified downloads**: all 60 downloadable versions carry a published
   checksum; the two Windows entries have no direct URL to verify
 
 #### Available Distributions by Category
@@ -627,6 +627,8 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Linux | Rocky Linux | 10.3 (Stable), 10.3 (aarch64), 9.9 (Stable), 9.9 (aarch64) |
 | Linux | CentOS Stream | 10 (Rolling), 10 (aarch64), 9 (Rolling), 9 (aarch64) |
 | Linux | Tiny Core Linux | 17.1 TinyCore, 17.1 Core Plus |
+| Linux | SliTaz | Rolling, Rolling core64 (x86_64) |
+| Linux | Slax | Latest (2026.13) |
 | BSD | FreeBSD | Latest (15.1), Latest (15.1, aarch64) |
 | BSD | NetBSD | Latest (11.1), Latest (11.1, aarch64) |
 | BSD | OpenBSD | Latest (8.0), Latest (8.0, arm64) |
@@ -741,9 +743,9 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Unit Tests | ⚠️ Unit-level only — 413 tests, all mocking `subprocess`; no real bootable-USB test |
 | Documentation | ⚠️ Partial |
 | Resources | ✅ Bundled and used — bootloader binaries in `resources/bootloader/` are now referenced via `pynetboot.resources` resolver; icons and logos are also properly bundled |
-| Full Distribution List | ✅ Complete — 23 distros over 59 versions, including ARM64/aarch64 builds of Ubuntu, Debian, Fedora, Rocky, CentOS Stream, FreeBSD, NetBSD, OpenBSD, openSUSE and Kali Linux; checksums dynamically fetched |
+| Full Distribution List | ✅ Complete — 25 distros over 62 versions, including ARM64/aarch64 builds of Ubuntu, Debian, Fedora, Rocky, CentOS Stream, FreeBSD, NetBSD, OpenBSD, openSUSE and Kali Linux; checksums dynamically fetched |
 | Translations | ✅ Implemented — `core/i18n.py` parses bundled Qt `.ts` catalogs (de/es/fr/it/hu) into gettext-style `_()`; wired in `main.load_translations()` |
-| Checksum Verification | ✅ Dynamic — every one of the 57 downloadable versions is checked against a checksum file its publisher publishes (SHA256, or SHA512/MD5 where that is all that is offered). The two Windows entries have no direct URL to verify |
+| Checksum Verification | ✅ Dynamic — every one of the 60 downloadable versions is checked against a checksum file its publisher publishes (SHA256, or SHA512/MD5 where that is all that is offered). The two Windows entries have no direct URL to verify |
 | Packaging | ✅ Complete — CI builds Windows EXE, macOS ZIP + DMG, AppImage, DEB, RPM and Flatpak on every `v*` tag and publishes them as raw release assets. DEB/RPM/Flatpak ship `.desktop` + AppStream metadata and icons, so the app appears in the GNOME/KDE menus with its icon and GPL license. *macOS build is not yet codesigned/notarized.* |
 | Update Check | ✅ About asks GitHub for the newest release and reports whether this is the current one; notification only, nothing is installed |
 | Elevation / "no-terminal" launch | ✅ Implemented — `core/elevation.py` provides a single elevation model with a `sudo` interceptor. The GUI runs as a normal user and each privileged command elevates on demand: pkexec → `sudo` (graphical askpass) on Linux, osascript on macOS, UAC on Windows. No extra toolkit is required; the DEB/RPM depend on `sudo`. Double-click launch works on all three platforms |

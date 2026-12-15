@@ -624,9 +624,9 @@ class DistributionManager:
                 # longer the current release. No ARM build is published.
                 'versions': [
                     {'name': 'Latest (2026.13)',
-                     'url': 'https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026/slax-2026.13-64bit-1.iso',
-                     'sha256_url': 'https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026/slax-2026.13-64bit-1.iso.sha256sum.txt',
-                     'size': 508323840},
+                     'url': 'https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026/slax-2026.13-64bit-3.iso',
+                     'sha256_url': 'https://ftp.fi.muni.cz/pub/linux/slax/Slax-2026/slax-2026.13-64bit-3.iso.sha256sum.txt',
+                     'size': 507453440},
                 ],
                 'icon': 'slax',
             },
@@ -642,16 +642,15 @@ class DistributionManager:
                 'homepage': 'https://www.freebsd.org',
                 'versions': [
                     {
-    'name': 'Latest (15.1)',
-    'url': 'https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-amd64-disc1.iso',
-                     'sha256_url': 'https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64',
-     'size': 1900000000},
+    'name': 'Latest (15.2)',
+    'url': 'https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.2/FreeBSD-15.2-RELEASE-amd64-disc1.iso',
+                     'sha256_url': 'https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.2/CHECKSUM.SHA256-FreeBSD-15.2-RELEASE-amd64',
+     'size': 1343555584},
                     {
-    # 15.2 exists only as RC snapshots, so 15.1 stays the latest release.
-    'name': 'Latest (15.1, aarch64)',
-    'url': 'https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.1/FreeBSD-15.1-RELEASE-arm64-aarch64-disc1.iso',
-                     'sha256_url': 'https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.1/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-arm64-aarch64',
-     'size': 1196779520},
+    'name': 'Latest (15.2, aarch64)',
+    'url': 'https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.2/FreeBSD-15.2-RELEASE-arm64-aarch64-disc1.iso',
+                     'sha256_url': 'https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.2/CHECKSUM.SHA256-FreeBSD-15.2-RELEASE-arm64-aarch64',
+     'size': 1181736960},
                 ],
                 'icon': 'freebsd',
             },
@@ -707,12 +706,12 @@ class DistributionManager:
                 'versions': [
                     {
     # mirror.midnightbsd.org no longer resolves; 3.2.3 is also long superseded.
-    'name': 'Latest (4.0.9)',
-    'url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.0.9/MidnightBSD-4.0.9--amd64-disc1.iso',
+    'name': 'Latest (4.1.0)',
+    'url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.1.0/MidnightBSD-4.1.0--amd64-disc1.iso',
                      # 4.0.x publishes SHA256 (the older releases had only
                      # SHA512), in the BSD `SHA256 (file) = hex` layout.
-                     'sha256_url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.0.9/CHECKSUM.SHA256',
-     'size': 1081038848},
+                     'sha256_url': 'https://midnightbsd.org/ftp/MidnightBSD/releases/amd64/ISO-IMAGES/4.1.0/CHECKSUM.SHA256',
+     'size': 1061236736},
                 ],
                 'icon': 'midnightbsd',
             },

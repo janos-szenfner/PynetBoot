@@ -629,10 +629,10 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Linux | Tiny Core Linux | 17.1 TinyCore, 17.1 Core Plus |
 | Linux | SliTaz | Rolling, Rolling core64 (x86_64) |
 | Linux | Slax | Latest (2026.13) |
-| BSD | FreeBSD | Latest (15.1), Latest (15.1, aarch64) |
+| BSD | FreeBSD | Latest (15.2), Latest (15.2, aarch64) |
 | BSD | NetBSD | Latest (11.1), Latest (11.1, aarch64) |
 | BSD | OpenBSD | Latest (8.0), Latest (8.0, arm64) |
-| BSD | MidnightBSD | Latest (4.0.9) |
+| BSD | MidnightBSD | Latest (4.1.0) |
 | BSD | GhostBSD | Latest (26.3.R15.1p6) |
 | BSD | DragonFly BSD | Latest (6.4.2) |
 | BSD | TrueNAS | Latest (SCALE Goldeye 25.10.8) |

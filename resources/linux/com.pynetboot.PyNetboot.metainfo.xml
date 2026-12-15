@@ -41,6 +41,18 @@
        and rpm ship release notes too, not just the Flatpak. The build stamps
        the tag version in if it is not already listed here. -->
   <releases>
+    <release version="1.14.0" date="2026-12-15">
+      <description>
+        <p>Refreshes the catalog with the newest releases.</p>
+        <ul>
+          <li>Zorin OS 18.2 — Core, Lite and the Education edition replace the 18.0/18.1 entries</li>
+          <li>FreeBSD 15.2 replaces 15.1 on both amd64 and aarch64, now that it is a full release</li>
+          <li>MidnightBSD 4.1.0 replaces 4.0.9</li>
+          <li>Slax pinned to the latest 2026.13 respin</li>
+          <li>All 60 downloadable images remain checked against their publisher's checksum</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.13.0" date="2026-12-07">
       <description>
         <p>Adds two lightweight distributions to the catalog.</p>

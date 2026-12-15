@@ -620,7 +620,7 @@ This is a work in progress. Here are the tasks needed to complete the rewrite:
 | Linux | Manjaro Linux | 26.1.3 Xfce, 26.1.3 KDE Plasma, 26.1.3 GNOME |
 | Linux | Arch Linux | Latest |
 | Linux | openSUSE | Leap 16.1 (Stable), Leap 16.0 (Stable), Tumbleweed (Rolling), Tumbleweed ARM (Rolling), Leap 16.1 ARM (Stable), Leap 16.0 ARM (Stable) |
-| Linux | Zorin OS | Core 18.1, Lite 18.1, Core 18 (r3) |
+| Linux | Zorin OS | Core 18.2, Lite 18.2, Education 18.2 |
 | Linux | Kali Linux | Latest (2026.3), Latest (2026.3, Apple Silicon ARM64) |
 | Linux | Slackware Linux | Latest (15.0) |
 | Linux | OpenMandriva | ROME Plasma (Rolling, X11), ROME Plasma (Rolling, Wayland), ROME GNOME (Rolling), 6.0 Rock Plasma (Stable, X11), 6.0 Rock Plasma (Stable, Wayland) |

@@ -403,21 +403,21 @@ class DistributionManager:
                 'homepage': 'https://zorin.com/os',
                 'versions': [
                     # cdn.zorincdn.com no longer resolves, so these come from
-                    # a public mirror. The 18.1 images live in the "18"
-                    # directory alongside the 18 revisions, rather than in a
-                    # directory of their own.
-                    {'name': 'Core 18.1',
-                     'url': 'https://mirrors.dotsrc.org/zorinos/18/Zorin-OS-18.1-Core-64-bit.iso',
+                    # a public mirror. The point-release images live in the
+                    # "18" directory alongside each other, and SHA256SUMS.txt
+                    # there covers them all.
+                    {'name': 'Core 18.2',
+                     'url': 'https://mirrors.dotsrc.org/zorinos/18/Zorin-OS-18.2-Core-64-bit.iso',
                      'sha256_url': 'https://mirrors.dotsrc.org/zorinos/18/SHA256SUMS.txt',
-                     'size': 3909091328},
-                    {'name': 'Lite 18.1',
-                     'url': 'https://mirrors.dotsrc.org/zorinos/18/Zorin-OS-18.1-Lite-64-bit.iso',
+                     'size': 4227858432},
+                    {'name': 'Lite 18.2',
+                     'url': 'https://mirrors.dotsrc.org/zorinos/18/Zorin-OS-18.2-Lite-64-bit.iso',
                      'sha256_url': 'https://mirrors.dotsrc.org/zorinos/18/SHA256SUMS.txt',
-                     'size': 3981279232},
-                    {'name': 'Core 18 (r3)',
-                     'url': 'https://mirrors.dotsrc.org/zorinos/18/Zorin-OS-18-Core-64-bit-r3.iso',
+                     'size': 4291854336},
+                    {'name': 'Education 18.2',
+                     'url': 'https://mirrors.dotsrc.org/zorinos/18/Zorin-OS-18.2-Education-64-bit.iso',
                      'sha256_url': 'https://mirrors.dotsrc.org/zorinos/18/SHA256SUMS.txt',
-                     'size': 3787948032},
+                     'size': 9146787840},
                 ],
                 'icon': 'zorin',
             },
